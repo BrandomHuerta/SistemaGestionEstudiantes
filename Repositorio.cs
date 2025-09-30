@@ -62,5 +62,37 @@ namespace SistemaGestionEstudiantes
         }
 
         public int Count => contador;
+
+        public Estudiante BuscarRecursivo(int id)
+        {
+            return BuscarRecursivoInterno(ListarTodos() as Estudiante[], id, 0);
+        }
+
+        private Estudiante BuscarRecursivoInterno(Estudiante[] lista, int id, int index)
+        {
+            if (lista == null || index >= lista.Length)
+                return null;
+
+            if (lista[index].Id == id)
+                return lista[index];
+
+            return BuscarRecursivoInterno(lista, id, index + 1);
+        }
+
+        public double CalcularPromedio()
+        {
+            Estudiante[] lista = ListarTodos() as Estudiante[];
+            if (lista == null || lista.Length == 0)
+            {
+                throw new InvalidOperationException("No hay estudiantes registrados.");
+            }
+
+            double suma = 0;
+            for (int i = 0; i < lista.Length; i++)
+            {
+                suma += lista[i].Calificacion;
+            }
+            return suma / lista.Length;
+        }
     }
 }

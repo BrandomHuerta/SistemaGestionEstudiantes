@@ -27,7 +27,7 @@ namespace SistemaGestionEstudiantes
         }
 
         // Botón Agregar
-        private void btnAgregar_Click(object sender, EventArgs e)
+        private void btnAgregar_Click_1(object sender, EventArgs e)
         {
             int id = int.Parse(txtId.Text);
             string nombre = txtNombre.Text;
@@ -36,20 +36,24 @@ namespace SistemaGestionEstudiantes
 
             repo.Agregar(new Estudiante(id, nombre, edad, cal));
             MessageBox.Show("Estudiante agregado.");
+            txtId.Clear();
+            txtEdad.Clear();
+            txtNombre.Clear();
+            txtCalificacion.Clear();
             RefrescarGrid();
         }
 
         // Botón Mostrar todos
-        private void btnMostrar_Click(object sender, EventArgs e)
+        private void btnMostrar_Click_1(object sender, EventArgs e)
         {
             RefrescarGrid();
         }
 
         // Botón Buscar recursivo
-        private void btnBuscar_Click(object sender, EventArgs e)
+        private void btnBuscar_Click_1(object sender, EventArgs e)
         {
             int id = int.Parse(txtBuscarId.Text);
-            Estudiante encontrado = BuscarRecursivo(repo.ListarTodos(), id);
+            Estudiante encontrado = repo.BuscarRecursivo(id);
             if (encontrado != null)
             {
                 MessageBox.Show($"Encontrado: {encontrado.Nombre}, Calificación: {encontrado.Calificacion}");
@@ -61,7 +65,7 @@ namespace SistemaGestionEstudiantes
         }
 
         // Botón Eliminar
-        private void btnEliminar_Click(object sender, EventArgs e)
+        private void btnEliminar_Click_1(object sender, EventArgs e)
         {
             int indice = int.Parse(txtIndiceEliminar.Text);
             repo.Eliminar(indice);
@@ -69,23 +73,17 @@ namespace SistemaGestionEstudiantes
         }
 
         // Botón Promedio
-        private void btnPromedio_Click(object sender, EventArgs e)
+        private void btnPromedio_Click_1(object sender, EventArgs e)
         {
-            Estudiante[] lista = repo.ListarTodos();
-            if (lista.Length == 0)
+            try
             {
-                MessageBox.Show("No hay estudiantes registrados.");
-                return;
+                double promedio = repo.CalcularPromedio();
+                MessageBox.Show($"Promedio general: {promedio:F2}");
             }
-
-            double suma = 0;
-            for (int i = 0; i < lista.Length; i++)
+            catch (InvalidOperationException ex)
             {
-                suma += lista[i].Calificacion;
+                MessageBox.Show(ex.Message);
             }
-            double promedio = suma / lista.Length;
-
-            MessageBox.Show($"Promedio general: {promedio:F2}");
         }
 
         // Refrescar DataGridView
